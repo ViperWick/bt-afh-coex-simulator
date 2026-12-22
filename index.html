@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="2.4 GHz 藍牙 AFH 與 Wi-Fi 韌體共存實測模擬器：封閉有線 Wi-Fi 迴路、藍牙空中量測、頻譜凹槽即時追蹤。">
+  <title>2.4 GHz 藍牙 AFH × Wi-Fi 韌體共存實測模擬器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    #fwGroup.off .fw-shaft { stroke: #f87171; stroke-dasharray: 5 4; }
+    #fwGroup.off .fw-head { fill: #f87171; }
+    #fwGroup.off .fw-banner { stroke: #f87171; fill: #2a1216; }
+    #fwGroup:not(.off) .fw-shaft { stroke: #22d3ee; }
+    #fwGroup:not(.off) .fw-head { fill: #22d3ee; }
+    #fwGroup:not(.off) .fw-banner { stroke: #22d3ee; fill: #082830; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="kicker">RF Coexistence Bench · 2.400–2.500 GHz</p>
+        <h1>2.4 GHz 藍牙 AFH × Wi-Fi 韌體共存實測模擬器</h1>
+        <p class="lede">封閉有線 Wi-Fi 迴路（兩端拆天線改同軸）與筆電藍牙空中輻射分離量測。韌體通知 BT 自動讓頻後，Average／Max Hold 會在 AP 佔用頻道刻出凹槽，waterfall 暗溝即時跟隨。</p>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">SPAN <strong>100.0 MHz</strong></span>
+        <span class="badge">BT hops <strong>79 ch</strong></span>
+        <span class="badge">Wi-Fi <strong>conducted only</strong></span>
+      </div>
+    </header>
+
+    <section class="card bench-card" aria-labelledby="benchTitle">
+      <div class="card-hd">
+        <h2 id="benchTitle">射頻實驗台配置（混合導通／空中量測）</h2>
+        <p>Inline SVG · 可隨視窗縮放</p>
+      </div>
+      <div class="bench-scroll">
+        <svg class="bench-svg" viewBox="0 0 1320 470" role="img" aria-label="Wi-Fi 封閉有線迴路經功率分配器進入待測筆電 Wi-Fi 卡，藍牙由筆電天線輻射，頻譜分析儀以接收天線量測藍牙頻譜。">
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9aa7b8"/>
+              <stop offset="0.45" stop-color="#6b7787"/>
+              <stop offset="1" stop-color="#3f4a57"/>
+            </linearGradient>
+            <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a3444"/>
+              <stop offset="1" stop-color="#151b25"/>
+            </linearGradient>
+            <linearGradient id="saBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a414c"/>
+              <stop offset="1" stop-color="#1b2028"/>
+            </linearGradient>
+            <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#166534"/>
+              <stop offset="1" stop-color="#14532d"/>
+            </linearGradient>
+            <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#071018"/>
+              <stop offset="1" stop-color="#03070c"/>
+            </linearGradient>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/>
+            </filter>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+            </pattern>
+            <clipPath id="lcdClip">
+              <rect x="1020" y="114" width="188" height="96" rx="2"/>
+            </clipPath>
+          </defs>
+
+          <text x="660" y="28" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">Wi-Fi 封閉有線迴路（兩端拆天線改同軸線・無空中 Wi-Fi 輻射）</text>
+          <path d="M40 36 H920" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.5"/>
+
+          <ellipse cx="150" cy="428" rx="118" ry="10" fill="#000" opacity="0.28"/>
+          <ellipse cx="400" cy="428" rx="90" ry="9" fill="#000" opacity="0.24"/>
+          <ellipse cx="720" cy="436" rx="150" ry="11" fill="#000" opacity="0.28"/>
+          <ellipse cx="1120" cy="432" rx="120" ry="11" fill="#000" opacity="0.28"/>
+
+          <!-- Wi-Fi AP -->
+          <g filter="url(#soft)">
+            <g opacity="0.55">
+              <path d="M86 108 v-44" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 4"/>
+              <circle cx="86" cy="58" r="9" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M80 52 l12 12 M92 52 l-12 12" stroke="#f87171" stroke-width="2"/>
+              <path d="M148 108 v-44" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 4"/>
+              <circle cx="148" cy="58" r="9" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M142 52 l12 12 M154 52 l-12 12" stroke="#f87171" stroke-width="2"/>
+            </g>
+            <text x="118" y="46" text-anchor="middle" fill="#fca5a5" font-size="11">天線已拆</text>
+
+            <rect x="48" y="108" width="188" height="118" rx="10" fill="url(#chassis)" stroke="#64748b"/>
+            <rect x="56" y="118" width="172" height="98" rx="6" fill="#0f1720" stroke="#334155"/>
+            <rect x="64" y="126" width="92" height="14" rx="3" fill="#020617"/>
+            <circle cx="72" cy="133" r="3.2" fill="#4ade80"/>
+            <circle cx="84" cy="133" r="3.2" id="apLinkLed" fill="#4ade80"/>
+            <circle cx="96" cy="133" r="3.2" fill="#334155"/>
+            <circle cx="108" cy="133" r="3.2" fill="#334155"/>
+            <circle cx="120" cy="133" r="3.2" fill="#1e3a5f"/>
+            <text x="164" y="137" fill="#64748b" font-size="8">PWR LAN WLAN</text>
+
+            <g>
+              <rect x="68" y="150" width="148" height="28" rx="4" fill="#020817" stroke="#155e75"/>
+              <text x="142" y="161" text-anchor="middle" fill="#67e8f9" font-size="9" font-family="IBM Plex Mono, monospace">Wi-Fi AP</text>
+              <text id="apReadout" x="142" y="173" text-anchor="middle" fill="#fbbf24" font-size="10" font-family="IBM Plex Mono, monospace">連線 Ch 6 · 20 MHz</text>
+            </g>
+
+            <rect x="72" y="186" width="22" height="14" rx="2" fill="#111827" stroke="#475569"/>
+            <rect x="98" y="186" width="22" height="14" rx="2" fill="#111827" stroke="#475569"/>
+            <rect x="124" y="186" width="22" height="14" rx="2" fill="#111827" stroke="#475569"/>
+            <rect x="150" y="186" width="22" height="14" rx="2" fill="#111827" stroke="#475569"/>
+            <text x="132" y="214" text-anchor="middle" fill="#64748b" font-size="9">RJ45 / WAN</text>
+
+            <!-- SMA on right -->
+            <rect x="228" y="158" width="18" height="18" rx="2" fill="url(#metal)" stroke="#cbd5e1"/>
+            <circle cx="246" cy="167" r="5" fill="#111827" stroke="#e2e8f0"/>
+            <circle cx="246" cy="167" r="1.6" fill="#f8fafc"/>
+            <text x="246" y="150" text-anchor="middle" fill="#cbd5e1" font-size="9">SMA</text>
+          </g>
+          <text x="142" y="246" text-anchor="middle" fill="#93a4bb" font-size="12" font-weight="700">Wi-Fi AP</text>
+
+          <!-- Coax AP to splitter -->
+          <path d="M246 167 C280 167, 286 176, 318 176" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+          <path d="M246 167 C280 167, 286 176, 318 176" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+          <text x="282" y="156" text-anchor="middle" fill="#cbd5e1" font-size="11">RF 同軸線</text>
+
+          <!-- Power splitter -->
+          <g filter="url(#soft)">
+            <rect x="318" y="132" width="168" height="112" rx="6" fill="url(#metal)" stroke="#cbd5e1"/>
+            <rect x="328" y="142" width="148" height="92" rx="4" fill="#4b5563" stroke="#9ca3af"/>
+            <rect x="338" y="154" width="128" height="58" rx="3" fill="#1f2937" stroke="#6b7280" stroke-dasharray="3 2"/>
+            <path d="M348 183 H392 L430 166 M392 183 L430 200" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+            <circle cx="348" cy="183" r="4" fill="#fde047"/>
+            <circle cx="430" cy="166" r="3.2" fill="#22d3ee"/>
+            <circle cx="430" cy="200" r="3.2" fill="#22d3ee"/>
+            <g fill="#111827" stroke="#9ca3af">
+              <circle cx="328" cy="142" r="4"/><circle cx="476" cy="142" r="4"/>
+              <circle cx="328" cy="234" r="4"/><circle cx="476" cy="234" r="4"/>
+            </g>
+            <path d="M326 140 l4 4 M330 140 l-4 4 M474 140 l4 4 M478 140 l-4 4 M326 232 l4 4 M330 232 l-4 4 M474 232 l4 4 M478 232 l-4 4" stroke="#e5e7eb" stroke-width="0.8"/>
+            <rect x="302" y="167" width="16" height="16" rx="2" fill="url(#metal)" stroke="#e5e7eb"/>
+            <circle cx="310" cy="175" r="4.5" fill="#111827" stroke="#f1f5f9"/>
+            <rect x="486" y="156" width="16" height="16" rx="2" fill="url(#metal)" stroke="#e5e7eb"/>
+            <rect x="486" y="192" width="16" height="16" rx="2" fill="url(#metal)" stroke="#e5e7eb"/>
+            <circle cx="494" cy="164" r="4.5" fill="#111827" stroke="#f1f5f9"/>
+            <circle cx="494" cy="200" r="4.5" fill="#111827" stroke="#f1f5f9"/>
+            <!-- 50 ohm load -->
+            <rect x="372" y="244" width="22" height="36" rx="4" fill="#d6d3d1" stroke="#a8a29e"/>
+            <rect x="375" y="248" width="16" height="6" fill="#44403c"/>
+            <rect x="375" y="258" width="16" height="6" fill="#44403c"/>
+            <rect x="375" y="268" width="16" height="6" fill="#44403c"/>
+            <text x="383" y="298" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">50Ω</text>
+            <path d="M400 244 v-12" stroke="#a8a29e" stroke-width="3"/>
+          </g>
+          <text x="402" y="318" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">1 對 2 功率分配器</text>
+          <text x="402" y="334" text-anchor="middle" fill="#94a3b8" font-size="10">Power Splitter / 耦合分接</text>
+
+          <!-- Coax splitter to DUT -->
+          <path d="M502 164 C540 164, 548 150, 586 150" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+          <path d="M502 164 C540 164, 548 150, 586 150" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+          <text x="548" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11">RF 同軸線</text>
+          <!-- unused port muted cable stub -->
+          <path d="M502 200 h18" stroke="#57534e" stroke-width="6" stroke-linecap="round"/>
+          <text x="528" y="216" fill="#78716c" font-size="9">未接埠</text>
+
+          <!-- DUT laptop cutaway -->
+          <g filter="url(#soft)">
+            <rect x="586" y="58" width="368" height="22" rx="4" fill="#0b1220" stroke="#334155"/>
+            <rect x="598" y="64" width="300" height="10" rx="2" fill="#020617"/>
+            <text x="748" y="73" fill="#475569" font-size="8">LCD lid</text>
+            <rect x="578" y="80" width="384" height="278" rx="14" fill="#1e293b" stroke="#64748b"/>
+            <rect x="590" y="92" width="360" height="254" rx="10" fill="#0b1220" stroke="#334155"/>
+            <!-- cutaway window -->
+            <rect x="602" y="104" width="336" height="230" rx="8" fill="#071018" stroke="#22d3ee" stroke-dasharray="5 4"/>
+            <text x="770" y="98" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="700">待測筆電（DUT 內部模組）</text>
+
+            <!-- M.2 Wi-Fi -->
+            <rect x="618" y="114" width="210" height="58" rx="4" fill="url(#pcb)" stroke="#86efac"/>
+            <rect x="618" y="114" width="18" height="58" fill="#fbbf24"/>
+            <g fill="#fef3c7">
+              <rect x="622" y="120" width="10" height="4"/>
+              <rect x="622" y="128" width="10" height="4"/>
+              <rect x="622" y="136" width="10" height="4"/>
+              <rect x="622" y="144" width="10" height="4"/>
+              <rect x="622" y="152" width="10" height="4"/>
+              <rect x="622" y="160" width="10" height="4"/>
+            </g>
+            <rect x="648" y="126" width="86" height="34" rx="3" fill="#111827" stroke="#94a3b8"/>
+            <text x="691" y="147" text-anchor="middle" fill="#e2e8f0" font-size="10">RFIC</text>
+            <rect x="742" y="132" width="36" height="22" rx="2" fill="#1f2937" stroke="#fbbf24"/>
+            <rect x="578" y="142" width="22" height="16" rx="2" fill="url(#metal)" stroke="#e2e8f0"/>
+            <circle cx="582" cy="150" r="3" fill="#111827"/>
+            <path d="M600 150 H618" stroke="#86efac" stroke-width="2"/>
+            <rect x="786" y="136" width="22" height="14" rx="2" fill="url(#metal)"/>
+            <circle cx="808" cy="143" r="3" fill="#111827"/>
+            <text x="722" y="186" text-anchor="middle" fill="#bbf7d0" font-size="10">筆電 Wi-Fi 卡　拆天線改接同軸線輸入（無輻射）</text>
+            <text x="640" y="128" fill="#14532d" font-size="8">M.2</text>
+
+            <!-- firmware arrow -->
+            <g id="fwGroup">
+              <rect class="fw-banner" x="668" y="196" width="168" height="22" rx="4" stroke-width="1.4"/>
+              <text id="fwLabel" x="752" y="211" text-anchor="middle" fill="#e2e8f0" font-size="11">Coex → BT 自動讓頻</text>
+              <path class="fw-shaft" d="M752 218 v36" fill="none" stroke-width="3"/>
+              <path class="fw-head" d="M752 262 l-7 -12 h14 z"/>
+            </g>
+
+            <!-- BT chip -->
+            <rect x="690" y="270" width="64" height="64" rx="4" fill="#111827" stroke="#fbbf24"/>
+            <g stroke="#fde047" stroke-width="2">
+              <path d="M698 270 v-6 M706 270 v-6 M714 270 v-6 M722 270 v-6 M730 270 v-6 M738 270 v-6 M746 270 v-6"/>
+              <path d="M698 334 v6 M706 334 v6 M714 334 v6 M722 334 v6 M730 334 v6 M738 334 v6 M746 334 v6"/>
+              <path d="M690 278 h-6 M690 286 h-6 M690 294 h-6 M690 302 h-6 M690 310 h-6 M690 318 h-6 M690 326 h-6"/>
+              <path d="M754 278 h6 M754 286 h6 M754 294 h6 M754 302 h6 M754 310 h6 M754 318 h6 M754 326 h6"/>
+            </g>
+            <text x="722" y="300" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700">BT</text>
+            <text x="722" y="314" text-anchor="middle" fill="#fbbf24" font-size="9">IC</text>
+            <text x="722" y="348" text-anchor="middle" fill="#fde68a" font-size="10">藍牙晶片（BT）</text>
+
+            <!-- antenna on laptop edge -->
+            <path d="M754 302 H880" stroke="#67e8f9" stroke-width="2"/>
+            <path d="M880 250 v110" stroke="#e2e8f0" stroke-width="3"/>
+            <path d="M874 258 h12 l-4 8 h-4 z" fill="#e2e8f0"/>
+            <path d="M868 270 q24 20 0 40" fill="none" stroke="#94a3b8" stroke-width="2"/>
+            <text x="848" y="244" fill="#e2e8f0" font-size="11">筆電天線</text>
+          </g>
+
+          <!-- BT OTA arcs -->
+          <g fill="none" stroke="#4ade80" stroke-width="1.6" opacity="0.85">
+            <path d="M900 300 q28 -18 52 0"/>
+            <path d="M908 288 q36 -28 68 0"/>
+            <path d="M916 276 q46 -38 86 0"/>
+          </g>
+          <text x="980" y="268" fill="#86efac" font-size="11">僅 BT 訊號</text>
+
+          <!-- Spectrum analyzer -->
+          <g filter="url(#soft)">
+            <rect x="1004" y="86" width="292" height="250" rx="10" fill="url(#saBody)" stroke="#94a3b8"/>
+            <rect x="1014" y="74" width="90" height="14" rx="4" fill="#4b5563"/>
+            <rect x="1018" y="98" width="200" height="118" rx="4" fill="url(#lcd)" stroke="#22d3ee"/>
+            <text x="1118" y="112" text-anchor="middle" fill="#67e8f9" font-size="8" font-family="IBM Plex Mono, monospace">SPECTRUM  2.4 GHz</text>
+            <path id="miniTrace" clip-path="url(#lcdClip)" fill="none" stroke="#fbbf24" stroke-width="1.6" d="M1024,180 L1204,180"/>
+            <rect x="1224" y="108" width="58" height="96" rx="4" fill="#111827"/>
+            <g fill="#1e293b" stroke="#475569">
+              <rect x="1232" y="116" width="16" height="12" rx="2"/>
+              <rect x="1252" y="116" width="16" height="12" rx="2"/>
+              <rect x="1232" y="132" width="16" height="12" rx="2"/>
+              <rect x="1252" y="132" width="16" height="12" rx="2"/>
+              <rect x="1232" y="148" width="16" height="12" rx="2"/>
+              <rect x="1252" y="148" width="16" height="12" rx="2"/>
+              <rect x="1232" y="164" width="16" height="12" rx="2"/>
+              <rect x="1252" y="164" width="16" height="12" rx="2"/>
+              <rect x="1232" y="180" width="36" height="12" rx="2"/>
+            </g>
+            <circle cx="1260" cy="236" r="22" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="1260" cy="236" r="6" fill="#cbd5e1"/>
+            <rect x="1024" y="226" width="168" height="44" rx="4" fill="#111827"/>
+            <g fill="#334155">
+              <rect x="1032" y="234" width="18" height="12" rx="2"/>
+              <rect x="1054" y="234" width="18" height="12" rx="2"/>
+              <rect x="1076" y="234" width="18" height="12" rx="2"/>
+              <rect x="1098" y="234" width="18" height="12" rx="2"/>
+              <rect x="1120" y="234" width="18" height="12" rx="2"/>
+              <rect x="1142" y="234" width="18" height="12" rx="2"/>
+              <rect x="1032" y="250" width="18" height="12" rx="2"/>
+              <rect x="1054" y="250" width="18" height="12" rx="2"/>
+              <rect x="1076" y="250" width="18" height="12" rx="2"/>
+              <rect x="1098" y="250" width="18" height="12" rx="2"/>
+              <rect x="1120" y="250" width="18" height="12" rx="2"/>
+              <rect x="1142" y="250" width="18" height="12" rx="2"/>
+            </g>
+            <rect x="1028" y="286" width="46" height="20" rx="3" fill="url(#metal)"/>
+            <circle cx="1051" cy="296" r="5" fill="#111827" stroke="#e2e8f0"/>
+            <text x="1084" y="300" fill="#cbd5e1" font-size="10">RF IN</text>
+            <!-- receiving antenna -->
+            <path d="M1288 86 v-40" stroke="#e2e8f0" stroke-width="3"/>
+            <circle cx="1288" cy="42" r="5" fill="none" stroke="#4ade80" stroke-width="2"/>
+            <path d="M1276 54 q12 -16 24 0" fill="none" stroke="#4ade80"/>
+            <text x="1248" y="38" fill="#86efac" font-size="10">接收天線</text>
+          </g>
+          <text x="1150" y="360" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">頻譜分析儀（Spectrum）</text>
+          <text x="1150" y="376" text-anchor="middle" fill="#94a3b8" font-size="10">OTA 只收藍牙 · 凹槽隨 AP 頻道／AFH 移動</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="量測 KPI">
+      <article class="card kpi">
+        <div class="label">AP 連線頻道</div>
+        <div class="value" id="kpiAp">Ch 6 · 20 MHz</div>
+        <div class="sub" id="kpiApSub">頻段 2427–2447 MHz</div>
+      </article>
+      <article class="card kpi">
+        <div class="label">BT 讓頻避開頻道</div>
+        <div class="value" id="kpiAvoid">56 / 79</div>
+        <div class="sub" id="kpiAvoidSub">剩餘可用跳頻頻道</div>
+      </article>
+      <article class="card kpi accent">
+        <div class="label">Average 凹槽深度 / Max Hold 凹槽深度</div>
+        <div class="value" id="kpiNotch">48 dB</div>
+        <div class="sub" id="kpiNotchSub">Average 凹槽深度</div>
+      </article>
+      <article class="card kpi">
+        <div class="label">量測頻段</div>
+        <div class="value" id="kpiBand">2.40–2.50 GHz</div>
+        <div class="sub">BT 有效頻段 2402–2480 MHz</div>
+      </article>
+    </section>
+
+    <section class="card controls" aria-label="量測控制">
+      <div class="ctrl-grid">
+        <div class="ctrl">
+          <span class="ctrl-label">AP 連線頻道</span>
+          <div class="seg" data-group="apCh" role="group">
+            <button type="button" data-value="1" aria-pressed="false">Ch 1<br><small>2412 / 40M 2422</small></button>
+            <button type="button" data-value="6" aria-pressed="true">Ch 6<br><small>2437 / 40M 2447</small></button>
+            <button type="button" data-value="11" aria-pressed="false">Ch 11<br><small>2462 / 40M 2452</small></button>
+            <button type="button" data-value="none" aria-pressed="false">未連線</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">AP 頻道頻寬</span>
+          <div class="seg" data-group="bw" role="group">
+            <button type="button" data-value="20" aria-pressed="true">20 MHz</button>
+            <button type="button" data-value="40" aria-pressed="false">40 MHz</button>
+          </div>
+          <span class="ctrl-label" style="margin-top:14px">頻譜 Trace 模式</span>
+          <div class="seg" data-group="traceMode" role="group">
+            <button type="button" data-value="average" aria-pressed="true">Average</button>
+            <button type="button" data-value="maxhold" aria-pressed="false">Max Hold</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="ctrl-label">韌體與顯示</span>
+          <div class="toggles">
+            <button type="button" class="toggle" data-toggle="afhOn" aria-pressed="true">
+              <span class="name">韌體通知 BT 自動讓頻（AFH）</span>
+              <span class="sw" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="toggle" data-toggle="showApRef" aria-pressed="true">
+              <span class="name">顯示 AP 頻道參考框</span>
+              <span class="sw" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="toggle" data-toggle="showHops" aria-pressed="false">
+              <span class="name">疊加即時跳頻（Clear/Write）</span>
+              <span class="sw" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="actions" style="margin-top:10px">
+            <button type="button" class="action primary" id="resetBtn">重置 Average</button>
+            <button type="button" class="action" id="pauseBtn">暫停畫面</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card instrument" aria-label="頻譜分析儀">
+      <div class="card-hd">
+        <h2>互動式頻譜分析儀</h2>
+        <p>401 bins · −102 至 −20 dBm · 永不繪製假 Wi-Fi 空中包絡</p>
+      </div>
+      <div class="sa-bezel">
+        <canvas id="spectrum" width="1200" height="420" aria-label="2.400 至 2.500 GHz 頻譜"></canvas>
+        <canvas id="waterfall" width="1200" height="128" aria-label="頻譜 waterfall"></canvas>
+      </div>
+      <div class="afh-wrap">
+        <div class="afh-legend">
+          <span>79-Channel BT AFH 狀態列（對齊 2402–2480 MHz）</span>
+          <span class="legend-keys">
+            <span class="ok">可用</span>
+            <span class="bad">避開</span>
+            <span class="hop">目前跳頻</span>
+          </span>
+        </div>
+        <div class="afh-track-outer">
+          <div id="afhBar"></div>
+          <div id="afhTip"></div>
+        </div>
+      </div>
+      <div class="axis-note">
+        <span>START 2400.0 MHz</span>
+        <span>BT 2402</span>
+        <span>BT 2480</span>
+        <span>STOP 2500.0 MHz</span>
+      </div>
+    </section>
+
+    <section class="card demo" aria-labelledby="demoTitle">
+      <div class="card-hd" style="padding-left:0;padding-right:0">
+        <h2 id="demoTitle">面試現場 30 秒展示重點</h2>
+        <p>先講架構，再動手切開關</p>
+      </div>
+      <ol>
+        <li><span><strong>點示意圖講隔離：</strong>Wi-Fi AP 與 DUT Wi-Fi 卡兩端拆天線，經 1 對 2 功率分配器以 RF 同軸線組成封閉有線迴路，多餘埠接 50Ω。頻譜儀接收天線只看到筆電藍牙 OTA，量測畫面沒有空中 Wi-Fi 包絡。</span></li>
+        <li><span><strong>切 AFH 看凹槽：</strong>預設「韌體通知 BT 自動讓頻」為開，Average 約 48 dB、Max Hold 約 62 dB 的凹槽落在 AP 頻道。關掉後箭頭變紅色虛線「韌體通知關閉」，凹槽消失、深度回到 0 dB（無凹槽）。</span></li>
+        <li><span><strong>改頻道看暗溝跟著走：</strong>切 Ch 1／6／11 與 20／40 MHz，凹槽、waterfall 暗溝與 79 ch 狀態列的紅檔會即時對準新的 WLAN 佔用頻段（含 ±1 MHz guard）。Max Hold 會重置並重新堆出帶缺口的包絡。</span></li>
+      </ol>
+    </section>
+
+    <p class="foot">教學用互動模擬 · 非實驗室原始量測檔。2.4 GHz ISM、BT Classic 1 MHz hops（2402–2480 MHz）、WLAN Ch 1／6／11 共存示意。</p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
